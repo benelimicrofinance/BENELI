@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b6045">
-<meta name="description" content="Jijenge Microfinance — small loans that help your business grow.">
+<meta name="description" content="Jijenge Microfinance — business loans to business people.">
 <title>Jijenge Microfinance</title>
 <style>
 :root{color-scheme:light;--bg:#f4f7f5;--surface:#fff;--ink:#172b22;--muted:#65766d;--line:#dce6df;--brand:#0b6045;--brand-dark:#084b36;--accent:#eab64a;--danger:#b42318;--success:#167647;--shadow:0 8px 28px rgba(18,48,33,.07)}
@@ -19,10 +19,10 @@
 <footer class="footer">Jijenge Microfinance · Small loans, stronger businesses</footer>
 <script>
 'use strict';
-const STORAGE_KEY='jijenge-microfinance-v2';
+const STORAGE_KEY='benelo-investment-v2';
 const MAX_PHOTO_BYTES=Math.floor(1.3*1024*1024);
 const INTEREST_RATE=0.20;
-const defaults={name:'Jijenge Microfinance',head:'Small loans that help your business grow',sub:'Fair, clear lending for your business.',phone:'0700 000 000',products:'Business loan | Stock and equipment for traders',cats:['Trader','Farmer','Salaried','Group (chama)'],clients:[{id:'sample-a',n:'Sample client A',p:'0700 000 001',c:'Trader',status:'Active'},{id:'sample-b',n:'Sample client B',p:'0700 000 002',c:'Farmer',status:'Active'}],applications:[],tx:[{id:'sample-tx',t:'Disbursement',who:'Sample client A',a:15000,how:'M-Pesa',d:'2026-12-30'}],fund:500000};
+const defaults={name:'Beneli Investment',head:'Small loans that help your business grow',sub:'Fair, clear lending for your business.',phone:'0785 886 495',products:'Business loan | Stock and equipment for traders',cats:['Trader','Farmer'],clients:[{id:'sample-a',n:'Sample client A',p:'0700 000 001',c:'Trader',status:'Active'},{id:'sample-b',n:'Sample client B',p:'0700 000 002',c:'Farmer',status:'Active'}],applications:[],tx:[{id:'sample-tx',t:'Disbursement',who:'Sample client A',a:15000,how:'M-Pesa',d:'2026-12-30'}],fund:500000};
 const clone=x=>JSON.parse(JSON.stringify(x));
 function loadState(){try{const raw=localStorage.getItem(STORAGE_KEY)||localStorage.getItem('mf');if(!raw)return clone(defaults);const parsed=JSON.parse(raw);if(!parsed||typeof parsed!=='object')throw Error('Invalid saved data');return {...clone(defaults),...parsed,cats:Array.isArray(parsed.cats)?parsed.cats:clone(defaults.cats),clients:Array.isArray(parsed.clients)?parsed.clients:[],applications:Array.isArray(parsed.applications)?parsed.applications:[],tx:Array.isArray(parsed.tx)?parsed.tx:[],fund:Number.isFinite(Number(parsed.fund))?Number(parsed.fund):defaults.fund};}catch(err){console.warn('Saved data could not be loaded; using starter data.',err);return clone(defaults)}}
 let S=loadState(),view='Website',filter='All',notice=null,currentUser=null;
